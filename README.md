@@ -21,16 +21,16 @@ entrega/               Documento do exercício: site map, CTA e copy da homepage
 ## Ver localmente
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8080
 ```
 
-Depois abrir http://localhost:8000.
+Depois abrir http://localhost:8080. A porta 8080 é a que a API local aceita para o formulário de contacto. Para o formulário guardar pedidos, a API do MVP tem de estar a correr em `http://127.0.0.1:8000` (ver o README do `stintops-mvp`). Sem a API, o formulário diz que o pedido não foi guardado.
 
 ## Antes de publicar
 
-- [ ] Email real em `assets/js/main.js` (`SITE.email`), `contactos.html` e `privacidade.html` (hoje: `contacto@stintops.pt`, provisório).
-- [ ] Endpoint de formulários em `SITE.formEndpoint` (ex.: Formspree). Sem ele, os formulários só mostram a confirmação.
+- [ ] Domínio final: trocar `dominio-por-confirmar.invalid` em `sitemap.xml`, indicar o sitemap em `robots.txt` e voltar a pôr `canonical` e `og:image`.
+- [ ] Formulário: definir `formEndpoint` de produção em `assets/js/main.js` e acrescentar a origem do site a `STINTOPS_SITE_ORIGINS` na API. A API publicada tem de ter o endpoint `/api/public/contact/`.
+- [ ] Email da equipa, se for para mostrar (hoje não aparece em nenhuma página).
 - [ ] Fotografias da equipa em `sobre.html` (hoje: iniciais).
-- [ ] Testemunhos reais na homepage, depois do programa piloto.
-- [ ] Domínio final nos `canonical`, `sitemap.xml` e `robots.txt` (hoje: `stintops.pt`).
-- [ ] Confirmar com a equipa: datas das notícias, «sem custos» do programa piloto, funções da equipa.
+- [x] Diagrama atualizado em `entrega/sitemap_2026-12-10.svg`.
+- [ ] Trocar as capturas em `assets/img/real-app-*.jpg` se a interface mudar. Foram geradas a partir da app local com dados sintéticos.
