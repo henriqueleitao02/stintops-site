@@ -2,12 +2,15 @@
    Cabeçalho e rodapé partilhados, menu móvel, formulários, réplicas dos ecrãs
    da aplicação e animações. Editar aqui o que é comum a todas as páginas. */
 
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+
 const SITE = {
-  // TODO: substituir pelo email real da equipa antes de publicar.
-  email: "contacto@stintops.pt",
-  // Opcional: endpoint de um serviço de formulários (ex.: Formspree, Getform).
-  // Vazio = o formulário valida e mostra a confirmação, mas não envia para lado nenhum.
-  formEndpoint: "",
+  // Endpoint da API StintOps que guarda os pedidos (racing/contact.py no MVP).
+  // A API só aceita as origens indicadas em STINTOPS_SITE_ORIGINS; outra origem recebe erro e
+  // o formulário avisa que o pedido não foi guardado. Vazio = formulário desligado.
+  formEndpoint: LOCAL
+    ? "http://127.0.0.1:8000/api/public/contact/"
+    : "https://stintops-mvp-production.up.railway.app/api/public/contact/",
 };
 
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,7 +44,7 @@ function renderHeader() {
       </button>
       <nav class="nav" id="nav" aria-label="Principal">
         ${links}
-        <a class="btn btn-primary btn-sm" href="contactos.html#piloto">Aderir ao piloto</a>
+        <a class="btn btn-primary btn-sm" href="contactos.html#demo">Pedir demonstração</a>
       </nav>
     </div>
   </header>`;
@@ -57,8 +60,8 @@ function renderFooter() {
       <div class="foot-grid">
         <div>
           <a class="brand" href="index.html">${LOGO}</a>
-          <p>Estratégia e gestão para equipas de kart endurance. Um projeto nascido no Iscte.</p>
-          <a class="btn btn-primary btn-sm arrow" href="contactos.html#piloto">Aderir ao programa piloto</a>
+          <p>Registos e histórico de corrida para equipas de kart endurance. Um projeto de estudantes do Iscte.</p>
+          <a class="btn btn-primary btn-sm arrow" href="contactos.html#demo">Pedir demonstração</a>
         </div>
         <div>
           <h4>Produto</h4>
@@ -66,7 +69,7 @@ function renderFooter() {
             <li><a href="produto.html">Funcionalidades</a></li>
             <li><a href="produto.html#como-funciona">Como funciona</a></li>
             <li><a href="produto.html#roteiro">Roteiro</a></li>
-            <li><a href="contactos.html#piloto">Programa piloto</a></li>
+            <li><a href="contactos.html#demo">Pedir demonstração</a></li>
           </ul>
         </div>
         <div>
@@ -82,7 +85,6 @@ function renderFooter() {
           <ul>
             <li><a href="faq.html">Perguntas frequentes</a></li>
             <li><a href="contactos.html">Contactos</a></li>
-            <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
             <li><a href="privacidade.html">Privacidade</a></li>
           </ul>
         </div>
@@ -113,8 +115,14 @@ function setupNav() {
     btn.setAttribute("aria-expanded", String(open));
     btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
   });
-  nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  const close = () => {
+    nav.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menu");
+  };
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { close(); btn.focus(); }
   });
 }
 
@@ -406,7 +414,7 @@ function typeOut(el) {
 function setupTours() {
   document.querySelectorAll("[data-tour]").forEach((tour) => {
     const tabs = [...tour.querySelectorAll(".tour-tab")];
-    const screens = [...tour.querySelectorAll(".tour-screens > .screen")];
+    const screens = [...tour.querySelectorAll(".tour-screens > .screen, .tour-screens > .shot")];
     const url = tour.querySelector("[data-url]");
     const cap = tour.querySelector(".tour-caption");
     let idx = 0;
@@ -419,7 +427,7 @@ function setupTours() {
         if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
       });
       screens.forEach((s, k) => s.classList.toggle("active", k === idx));
-      if (url) url.textContent = `app.stintops.pt/${tabs[idx].dataset.slug}`;
+      if (url) url.textContent = tabs[idx].dataset.addr || tabs[idx].dataset.slug;
       if (cap) cap.textContent = tabs[idx].querySelector("span").textContent;
       typeOut(screens[idx].querySelector("[data-type]"));
       fitScreens();
@@ -522,19 +530,37 @@ function onEnter(el) {
 
 /* ---------------------------------------------------------------- formulários */
 
+function newId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+class NotSaved extends Error {}
+
 async function send(form, data) {
-  if (!SITE.formEndpoint) return true; // modo demonstração
-  const res = await fetch(SITE.formEndpoint, {
-    method: "POST",
-    headers: { Accept: "application/json" },
-    body: data,
-  });
-  return res.ok;
+  if (!SITE.formEndpoint) throw new NotSaved("O formulário ainda não está ligado ao serviço de pedidos. O pedido não foi guardado.");
+  // O mesmo identificador é reenviado até haver confirmação, para que uma repetição não crie um segundo pedido.
+  form.dataset.clientId ||= newId();
+  data.set("client_id", form.dataset.clientId);
+  data.set("pagina", location.pathname.split("/").pop() || "index.html");
+  let res;
+  try {
+    res = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: data });
+  } catch {
+    throw new NotSaved("Sem ligação ao serviço de pedidos. O pedido não foi guardado; tenta novamente.");
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.ok) throw new NotSaved(body.error ? `${body.error} O pedido não foi guardado.` : "O pedido não foi guardado. Tenta novamente.");
 }
 
 function setupForms() {
   document.querySelectorAll("form[data-form]").forEach((form) => {
     const msg = form.querySelector(".form-msg");
+    // Campo escondido para filtrar envios automáticos.
+    form.insertAdjacentHTML("beforeend", '<div class="trap" aria-hidden="true"><label>Não preencher<input name="website" tabindex="-1" autocomplete="off"></label></div>');
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.className = "form-msg";
@@ -544,14 +570,16 @@ function setupForms() {
       }
       const btn = form.querySelector("[type=submit]");
       btn.disabled = true;
+      msg.textContent = "A guardar…";
+      msg.className = "form-msg wait";
       try {
-        const ok = await send(form, new FormData(form));
-        if (!ok) throw new Error();
-        msg.textContent = form.dataset.ok || "Obrigado! Recebemos o teu pedido.";
+        await send(form, new FormData(form));
+        msg.textContent = form.dataset.ok || "Pedido guardado com sucesso.";
         msg.className = "form-msg ok";
         form.reset();
-      } catch {
-        msg.textContent = `Não foi possível enviar. Escreve-nos para ${SITE.email}.`;
+        delete form.dataset.clientId;
+      } catch (error) {
+        msg.textContent = error instanceof NotSaved ? error.message : "O pedido não foi guardado. Tenta novamente.";
         msg.className = "form-msg err";
       } finally {
         btn.disabled = false;
