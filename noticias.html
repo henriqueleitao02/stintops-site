@@ -5,19 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Notícias — StintOps</title>
   <meta name="description" content="Novidades do StintOps: o progresso do protótipo, os marcos do projeto e a agenda de demonstrações.">
-  <link rel="canonical" href="https://stintops.pt/noticias.html">
   <meta property="og:title" content="Notícias — StintOps">
   <meta name="theme-color" content="#0b0d10">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar para o conteúdo</a>
   <div id="site-header"></div>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Principal">
+      <a href="index.html">StintOps</a> · <a href="produto.html">Produto</a> · <a href="sobre.html">Sobre nós</a> · <a href="noticias.html">Notícias</a> · <a href="faq.html">FAQ</a> · <a href="contactos.html">Contactos</a> · <a href="privacidade.html">Privacidade</a>
+    </nav>
+  </noscript>
 
   <main id="main">
     <section class="page-hero">
@@ -35,12 +39,20 @@
           <p class="eyebrow">Agenda</p>
           <h2>Próximos marcos</h2>
           <ol class="timeline" style="margin-top:28px">
-            <li class="next"><time datetime="2026-12-17">17 dez 2026</time><h3>Apresentação e demonstração do protótipo</h3><p>Demonstração pública do fluxo completo de uma prova, no Iscte.</p></li>
-            <li class="next"><time datetime="2026-12">dez 2026</time><h3>Comparação de estratégias com IA</h3><p>Entrada no protótipo da comparação de alternativas de paragem e da explicação por IA.</p></li>
+            <li class="next"><time datetime="2026-12">dez 2026</time><h3>Demonstração do protótipo no Iscte</h3><p>Apresentação do fluxo de registos: receção dos tempos, correção manual e histórico por piloto, com dados sintéticos.</p></li>
+            <li class="next"><h3>Ligação a uma sessão real de cronometragem</h3><p>Testar a receção com uma sessão real, quando houver acesso autorizado. Sem data definida.</p></li>
+            <li class="next"><h3>Apoio à estratégia</h3><p>Regras da prova, alertas e comparação de alternativas de paragem. Em evolução, sem data definida.</p></li>
           </ol>
         </div>
 
         <div class="prose">
+          <article id="registos">
+            <p class="eyebrow" style="margin-bottom:8px"><time datetime="2026-12-10">10 dez 2026</time></p>
+            <h2 style="margin-top:0">Registos e histórico por piloto no protótipo</h2>
+            <p>O protótipo passou a guardar as voltas de todos os participantes de uma prova, e não só as da nossa equipa. Cada evento recebido da cronometragem é guardado tal como chegou, e uma falha de ligação é recuperada sem duplicar voltas.</p>
+            <p>A equipa pode introduzir ou corrigir voltas, sempre com motivo, sem perder o valor original. Os stints indicam o piloto e o kart, o que permite ver o histórico de cada piloto por pista, prova e kart. Por agora, tudo foi testado com dados sintéticos; a ligação a uma sessão real ainda está por testar.</p>
+          </article>
+          <hr style="border:0;border-top:1px solid var(--line);margin:40px 0">
           <article id="prototipo">
             <div class="post-cover" data-cover="prototipo" style="border-radius:14px;margin-bottom:22px"></div>
             <p class="eyebrow" style="margin-bottom:8px"><time datetime="2026-11-09">9 nov 2026</time></p>
@@ -70,21 +82,17 @@
     <section class="cta-band dark" aria-labelledby="cta-title">
       <div class="wrap">
         <div>
-          <h2 id="cta-title">Não percas nenhuma volta</h2>
-          <p class="lead">Recebe as novidades do StintOps por email. No máximo uma vez por mês.</p>
+          <h2 id="cta-title">Queres ver o protótipo?</h2>
+          <p class="lead">Mostramos o fluxo completo com dados de ensaio.</p>
         </div>
-        <form class="newsletter" data-form="newsletter" data-ok="Subscrição registada. Obrigado!" novalidate>
-          <label class="sr-only" for="nl-email">Email</label>
-          <input id="nl-email" name="email" type="email" placeholder="o-teu@email.pt" required autocomplete="email">
-          <input type="hidden" name="tipo" value="newsletter">
-          <button class="btn btn-primary" type="submit">Subscrever</button>
-          <p class="form-msg" role="status"></p>
-        </form>
+        <div class="cta-row">
+          <a class="btn btn-primary arrow" href="contactos.html#demo">Pedir demonstração</a>
+        </div>
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

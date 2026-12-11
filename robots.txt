@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://stintops.pt/sitemap.xml
+# Sitemap: indicar aqui o URL do sitemap quando o domínio final estiver confirmado.

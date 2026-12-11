@@ -4,32 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Produto — StintOps</title>
-  <meta name="description" content="Funcionalidades do StintOps: cronometragem em direto, gestão de pilotos, stints e paragens, ritmo e regularidade, regras da prova e comparação de estratégias explicada.">
-  <link rel="canonical" href="https://stintops.pt/produto.html">
+  <meta name="description" content="O que o protótipo StintOps já faz (receção de tempos, correções rastreáveis, stints e histórico por piloto) e o que está em evolução.">
   <meta property="og:title" content="Produto — StintOps">
-  <meta property="og:description" content="Tudo o que a equipa precisa para gerir uma prova de kart endurance, num só ecrã.">
+  <meta property="og:description" content="Registos de corrida por participante, correções com autor e motivo e histórico de cada piloto.">
   <meta name="theme-color" content="#0b0d10">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar para o conteúdo</a>
   <div id="site-header"></div>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Principal">
+      <a href="index.html">StintOps</a> · <a href="produto.html">Produto</a> · <a href="sobre.html">Sobre nós</a> · <a href="noticias.html">Notícias</a> · <a href="faq.html">FAQ</a> · <a href="contactos.html">Contactos</a> · <a href="privacidade.html">Privacidade</a>
+    </nav>
+  </noscript>
 
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
         <p class="crumbs"><a href="index.html">Início</a> / Produto</p>
         <p class="eyebrow">Produto</p>
-        <h1>Tudo o que a box precisa, <span class="it">num só ecrã</span></h1>
-        <p class="lead">O StintOps é uma aplicação web de apoio à decisão para equipas de kart endurance. Junta os dados da corrida, organiza o trabalho da equipa e ajuda a escolher a próxima paragem.</p>
+        <h1>Registos de corrida <span class="it">em que a equipa pode confiar</span></h1>
+        <p class="lead">O StintOps é uma aplicação web para equipas de kart endurance. Guarda os tempos de todos os participantes, mantém o rasto de cada correção e forma o histórico de cada piloto. Esta página distingue o que o protótipo já faz do que está em evolução.</p>
         <div class="cta-row" style="margin-top:28px">
-          <a class="btn btn-primary arrow" href="contactos.html#piloto">Aderir ao programa piloto</a>
-          <a class="btn btn-ghost" href="contactos.html#demo">Pedir demonstração</a>
+          <a class="btn btn-primary arrow" href="contactos.html#demo">Pedir demonstração</a>
+          <a class="btn btn-ghost" href="#roteiro">Ver o roteiro</a>
         </div>
       </div>
     </section>
@@ -44,56 +48,40 @@
           <article class="feature">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></div>
             <div>
-              <h3>Cronometragem em direto</h3>
-              <p>Liga-se à sessão de cronometragem através de um serviço de dados normalizados e atualiza-se a cada volta. Se a ligação cair, recupera o que perdeu sem duplicar resultados.</p>
+              <h3>Receção da cronometragem</h3>
+              <p>Recebe os eventos da sessão para todos os participantes. Cada evento é guardado como chegou antes de ser aplicado, e uma falha de ligação é recuperada a partir do último registo, sem duplicar voltas. Testado com uma fonte sintética local; ainda não com uma sessão real.</p>
               <span class="pill green">No protótipo</span>
             </div>
           </article>
           <article class="feature">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></div>
             <div>
-              <h3>Registo manual</h3>
-              <p>Quando não há dados automáticos, ou para corrigir o que veio mal, a equipa regista à mão. Cada valor fica marcado com a sua origem: cronometragem, manual ou estimado.</p>
-              <span class="pill green">No protótipo</span>
-            </div>
-          </article>
-          <article class="feature">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg></div>
-            <div>
-              <h3>Pilotos, stints e paragens</h3>
-              <p>Abre e fecha stints, regista trocas de piloto e tempos de paragem. A informação é partilhada por todos os membros autorizados da equipa, e um conflito nunca apaga silenciosamente o registo de outro.</p>
-              <span class="pill green">No protótipo</span>
-            </div>
-          </article>
-          <article class="feature">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg></div>
-            <div>
-              <h3>Ritmo e regularidade</h3>
-              <p>Média e variação das voltas válidas por stint, com o número de voltas consideradas e as que ficaram de fora (paragens, incidentes, dados em falta).</p>
-              <span class="pill green">No protótipo</span>
-            </div>
-          </article>
-          <article class="feature">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4h6M12 4v3M5 21h14M7 21V11h10v10M10 14h4"/></svg></div>
-            <div>
-              <h3>Regras da prova e alertas</h3>
-              <p>Configura paragens obrigatórias e limites de stint de acordo com o regulamento. O StintOps avisa quando um limite se aproxima e exclui alternativas que não cumprem as regras.</p>
-              <span class="pill green">No protótipo</span>
-            </div>
-          </article>
-          <article class="feature">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h7M4 12h10M4 18h6M17 4v16M14 17l3 3 3-3"/></svg></div>
-            <div>
-              <h3>Comparação de estratégias com IA</h3>
-              <p>Compara duas alternativas para a próxima paragem, com ritmos, regras e tempo perdido nas boxes explícitos. Um assistente de IA explica o resultado em linguagem simples, sem alterar os números.</p>
+              <h3>Introdução e correção manual</h3>
+              <p>A equipa introduz voltas que faltam ou corrige as que vieram mal, sempre com motivo. O valor recebido da fonte fica guardado e pode ser reposto.</p>
               <span class="pill green">No protótipo</span>
             </div>
           </article>
           <article class="feature">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.5"/></svg></div>
             <div>
-              <h3>Qualidade dos dados</h3>
-              <p>Sinaliza quando os dados estão desatualizados ou incompletos, para que ninguém decida com base numa informação que já não é verdade.</p>
+              <h3>Dados incompletos à vista</h3>
+              <p>Voltas sem tempo, tempos implausíveis e voltas não recebidas ficam assinalados. A aplicação não inventa valores para preencher lacunas.</p>
+              <span class="pill green">No protótipo</span>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c.9-.6 1.9-1 3-1 2.8 0 5 2.2 5 5"/></svg></div>
+            <div>
+              <h3>Pilotos, stints e trocas de kart</h3>
+              <p>Cada stint indica o piloto, as voltas e o kart usado. Se a equipa trocar de kart a meio da prova, o histórico guarda cada intervalo com o kart certo.</p>
+              <span class="pill green">No protótipo</span>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg></div>
+            <div>
+              <h3>Histórico por piloto</h3>
+              <p>Voltas, melhor volta e média de cada piloto, com filtros por pista, prova e kart. As voltas sem tempo válido ficam fora das médias e são contadas à parte.</p>
               <span class="pill green">No protótipo</span>
             </div>
           </article>
@@ -101,8 +89,24 @@
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
             <div>
               <h3>Acesso só para a equipa</h3>
-              <p>Apenas os membros autorizados veem e alteram a informação da corrida. As chaves de acesso aos serviços externos ficam no servidor, nunca no browser.</p>
+              <p>Só os membros da equipa veem e alteram os dados. Quando duas pessoas alteram o mesmo registo, a segunda é avisada em vez de apagar o trabalho da primeira.</p>
               <span class="pill green">No protótipo</span>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4h6M12 4v3M5 21h14M7 21V11h10v10M10 14h4"/></svg></div>
+            <div>
+              <h3>Regras da prova e paragens</h3>
+              <p>Paragens obrigatórias, limites de stint e registo de paragens para a nossa entrada. Existe no protótipo como funcionalidade experimental, fora do fluxo principal.</p>
+              <span class="pill amber">Experimental</span>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h7M4 12h10M4 18h6M17 4v16M14 17l3 3 3-3"/></svg></div>
+            <div>
+              <h3>Comparação de estratégias com IA</h3>
+              <p>Comparar alternativas para a próxima paragem e explicá-las em linguagem simples. A explicação por IA não está ativa no protótipo.</p>
+              <span class="pill ">Em evolução</span>
             </div>
           </article>
         </div>
@@ -114,23 +118,23 @@
         <div class="section-head">
           <p class="eyebrow">Por dentro</p>
           <h2 id="ecras-title">Os quatro ecrãs <span class="it">do protótipo</span></h2>
-          <p class="lead">Do regulamento à decisão de boxes. Escolhe um ecrã para o explorar. Os dados são fictícios.</p>
+          <p class="lead">Capturas da aplicação a correr localmente com dados sintéticos de ensaio. Escolhe um ecrã.</p>
         </div>
         <div class="tour" data-tour>
           <div class="tour-tabs" role="tablist" aria-label="Ecrãs da aplicação">
-            <button class="tour-tab" role="tab" data-slug="prova"><b><em>01</em> Prova e regras</b><span>Duração, paragens obrigatórias, limites de stint e de condução. Liga a sessão de cronometragem ou usa um replay de teste.</span><i></i></button>
-            <button class="tour-tab" role="tab" data-slug="corrida"><b><em>02</em> Painel da corrida</b><span>Tempo restante, stint atual face ao limite, ritmo e regularidade, e alertas do que falta cumprir.</span><i></i></button>
-            <button class="tour-tab" role="tab" data-slug="stints"><b><em>03</em> Stints e paragens</b><span>Registo partilhado pela equipa. Cada valor indica se foi observado, corrigido ou introduzido à mão.</span><i></i></button>
-            <button class="tour-tab" role="tab" data-slug="estrategia"><b><em>04</em> Estratégia</b><span>Alternativas verificadas contra as regras, explicação por IA e a decisão final nas mãos da equipa.</span><i></i></button>
+            <button class="tour-tab" role="tab" data-slug="equipa" data-addr="Equipa · provas, pilotos e pistas"><b><em>01</em> Equipa</b><span>As provas da equipa com pista, data, origem dos dados e estado da receção.</span><i></i></button>
+            <button class="tour-tab" role="tab" data-slug="prova" data-addr="Prova · participantes"><b><em>02</em> Prova</b><span>Todos os participantes, com kart, voltas, melhor e última volta e avisos de voltas sem tempo.</span><i></i></button>
+            <button class="tour-tab" role="tab" data-slug="voltas" data-addr="Prova · voltas e correções"><b><em>03</em> Voltas e correções</b><span>O valor recebido da fonte e cada correção, com autor, hora e motivo.</span><i></i></button>
+            <button class="tour-tab" role="tab" data-slug="piloto" data-addr="Piloto · histórico"><b><em>04</em> Histórico do piloto</b><span>Voltas, melhor volta e média por prova e kart, com filtros por pista, prova e kart.</span><i></i></button>
           </div>
           <div>
             <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span data-url>app.stintops.pt/prova</span></div>
+              <div class="browser-bar"><i></i><i></i><i></i><span data-url>Equipa</span></div>
               <div class="tour-screens">
-                <div data-screen="prova" role="img" aria-label="Ecrã Prova: regras da prova, ligação à cronometragem e pilotos da equipa"></div>
-                <div data-screen="corrida" data-live role="img" aria-label="Ecrã Corrida: tempo restante, stint atual, paragens, ritmo e alertas"></div>
-                <div data-screen="stints" role="img" aria-label="Ecrã Stints e paragens: tabela de stints, condução acumulada e registo de paragem"></div>
-                <div data-screen="estrategia" role="img" aria-label="Ecrã Estratégia: pressupostos, alternativas A e B e explicação por IA"></div>
+                <figure class="shot"><img src="assets/img/real-app-equipa.jpg" width="1600" height="1000" loading="lazy" alt="Ecrã Equipa: tabela de três provas sintéticas com data, pista, origem, estado, participantes e voltas"></figure>
+                <figure class="shot"><img src="assets/img/real-app-prova.jpg" width="1600" height="1000" loading="lazy" alt="Ecrã Prova: participantes com kart, voltas, melhor e última volta e avisos"></figure>
+                <figure class="shot"><img src="assets/img/real-app-voltas.jpg" width="1600" height="1000" loading="lazy" alt="Ecrã Voltas: volta 6 corrigida, com o valor recebido da fonte e duas correções com autor e motivo"></figure>
+                <figure class="shot"><img src="assets/img/real-app-piloto.jpg" width="1600" height="1000" loading="lazy" alt="Ecrã Histórico do piloto: voltas com tempo, melhor volta, média e tabela por prova e kart"></figure>
               </div>
             </div>
             <p class="tour-caption"></p>
@@ -143,21 +147,20 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Como funciona</p>
-          <h2 id="como-title">Da grelha à bandeira de xadrez</h2>
-          <p class="lead">O StintOps acompanha a prova do início ao fim. A equipa mantém sempre a última palavra.</p>
+          <h2 id="como-title">Da sessão ao histórico <span class="it">em três passos</span></h2>
         </div>
         <div class="steps">
           <div class="step">
-            <h3>Prepara a prova</h3>
-            <p>Cria a prova, adiciona os pilotos e configura as regras do regulamento. Liga a sessão de cronometragem, ou usa o registo manual.</p>
+            <h3>Liga a prova à fonte</h3>
+            <p>Cria a prova e liga-a à sessão de cronometragem, ou regista-a à mão. Cada evento recebido é guardado antes de ser aplicado.</p>
           </div>
           <div class="step">
-            <h3>Acompanha em equipa</h3>
-            <p>Os tempos chegam em direto. Nas boxes, regista-se cada troca e paragem. Todos veem o mesmo estado e os alertas de limites.</p>
+            <h3>Completa e corrige</h3>
+            <p>A equipa regista os stints (quem conduziu, em que voltas e com que kart) e corrige o que faltar, indicando sempre o motivo.</p>
           </div>
           <div class="step">
-            <h3>Compara e decide</h3>
-            <p>Antes de cada paragem, compara alternativas verificadas contra as regras, com a explicação dos pressupostos. A equipa decide.</p>
+            <h3>Consulta o histórico</h3>
+            <p>Depois de algumas provas, compara cada piloto por pista, prova e kart, com as voltas sem tempo válido fora das médias.</p>
           </div>
         </div>
       </div>
@@ -168,22 +171,22 @@
         <div class="section-head">
           <p class="eyebrow">Roteiro</p>
           <h2 id="roteiro-title">Onde estamos e para onde vamos</h2>
-          <p class="lead">O protótipo cobre o essencial para gerir uma prova. O resto do produto chega depois, com base no que aprendermos com as equipas.</p>
+          <p class="lead">Começámos pelos registos e pelo histórico. O apoio à estratégia vem depois, com base no que aprendermos com as equipas.</p>
         </div>
         <div class="table-scroll">
           <table class="compare">
             <thead><tr><th>Capacidade</th><th>Estado</th></tr></thead>
             <tbody>
-              <tr><td>Cronometragem em direto e registo manual</td><td><span class="pill green">Protótipo</span></td></tr>
-              <tr><td>Pilotos, stints, paragens e consulta partilhada</td><td><span class="pill green">Protótipo</span></td></tr>
-              <tr><td>Ritmo e regularidade por stint</td><td><span class="pill green">Protótipo</span></td></tr>
-              <tr><td>Regras da prova, alertas e verificação de alternativas</td><td><span class="pill green">Protótipo</span></td></tr>
-              <tr><td>Comparação de estratégias com explicação por IA</td><td><span class="pill green">Protótipo</span></td></tr>
-              <tr><td>Planeamento pré-corrida completo</td><td><span class="pill">Futuro</span></td></tr>
-              <tr><td>Análise pós-corrida e histórico entre provas</td><td><span class="pill">Futuro</span></td></tr>
-              <tr><td>Várias equipas e várias provas por conta</td><td><span class="pill">Futuro</span></td></tr>
-              <tr><td>Versão adaptada a telemóvel</td><td><span class="pill">Futuro</span></td></tr>
-              <tr><td>Integração com mais plataformas de cronometragem</td><td><span class="pill">Futuro</span></td></tr>
+              <tr><td>Receção de eventos de cronometragem com retoma após falha (fonte sintética)</td><td><span class="pill green">Protótipo</span></td></tr>
+              <tr><td>Ligação a uma sessão de cronometragem real</td><td><span class="pill amber">Por testar</span></td></tr>
+              <tr><td>Voltas por participante, introdução e correção manual com histórico</td><td><span class="pill green">Protótipo</span></td></tr>
+              <tr><td>Stints com piloto e kart, histórico por pista, prova e kart</td><td><span class="pill green">Protótipo</span></td></tr>
+              <tr><td>Várias provas por equipa</td><td><span class="pill green">Protótipo</span></td></tr>
+              <tr><td>Regras da prova e registo de paragens</td><td><span class="pill amber">Experimental</span></td></tr>
+              <tr><td>Comparação de estratégias e explicação por IA</td><td><span class="pill">Futuro</span></td></tr>
+              <tr><td>Alertas de limites durante a prova</td><td><span class="pill">Futuro</span></td></tr>
+              <tr><td>Análise pós-corrida mais completa</td><td><span class="pill">Futuro</span></td></tr>
+              <tr><td>Integração com outras plataformas de cronometragem</td><td><span class="pill">Futuro</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -193,11 +196,11 @@
     <section class="cta-band dark" aria-labelledby="cta-title">
       <div class="wrap">
         <div>
-          <h2 id="cta-title">Queres ver o StintOps numa corrida a sério?</h2>
-          <p class="lead">Adere ao programa piloto e usa o protótipo na tua próxima prova, com o nosso apoio.</p>
+          <h2 id="cta-title">Queres ver o protótipo a funcionar?</h2>
+          <p class="lead">Mostramos o fluxo completo com dados sintéticos: receção dos tempos, correção e histórico.</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary arrow" href="contactos.html#piloto">Aderir ao programa piloto</a>
+          <a class="btn btn-primary arrow" href="contactos.html#demo">Pedir demonstração</a>
           <a class="btn btn-ghost" href="faq.html">Perguntas frequentes</a>
         </div>
       </div>
@@ -205,6 +208,6 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

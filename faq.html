@@ -4,20 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Perguntas frequentes — StintOps</title>
-  <meta name="description" content="Respostas às perguntas mais comuns sobre o StintOps: para quem é, que cronometragem suporta, como usa a IA, quanto custa e como aderir ao programa piloto.">
-  <link rel="canonical" href="https://stintops.pt/faq.html">
+  <meta name="description" content="Respostas às perguntas mais comuns sobre o StintOps: para quem é, que cronometragem suporta, o que já funciona, o que está em evolução e como pedir uma demonstração.">
   <meta property="og:title" content="Perguntas frequentes — StintOps">
   <meta name="theme-color" content="#0b0d10">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar para o conteúdo</a>
   <div id="site-header"></div>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Principal">
+      <a href="index.html">StintOps</a> · <a href="produto.html">Produto</a> · <a href="sobre.html">Sobre nós</a> · <a href="noticias.html">Notícias</a> · <a href="faq.html">FAQ</a> · <a href="contactos.html">Contactos</a> · <a href="privacidade.html">Privacidade</a>
+    </nav>
+  </noscript>
 
   <main id="main">
     <section class="page-hero">
@@ -34,51 +38,55 @@
         <h2>O produto</h2>
         <details>
           <summary>O que é o StintOps?</summary>
-          <p>Uma aplicação web de apoio à decisão para equipas de kart endurance. Junta a cronometragem da corrida com os registos da equipa (pilotos, stints, paragens) e compara alternativas de estratégia, explicando os pressupostos de cada uma.</p>
+          <p>Uma aplicação web para equipas de kart endurance. Guarda os tempos da cronometragem para todos os participantes, permite à equipa corrigir e completar registos com o motivo de cada alteração e mostra o histórico de cada piloto por pista, prova e kart. O apoio à estratégia está em evolução.</p>
         </details>
         <details>
           <summary>Para quem é?</summary>
-          <p>Para equipas de kart endurance, sobretudo para quem gere a estratégia na box: chefes de equipa, pilotos e quem faz a cronometragem e a coordenação durante a prova.</p>
+          <p>Para equipas de kart endurance: chefes de equipa, pilotos e quem trata da cronometragem e dos registos durante e depois da prova.</p>
         </details>
         <details>
           <summary>O StintOps decide a estratégia por nós?</summary>
-          <p>Não. O StintOps calcula e compara alternativas, verifica-as contra as regras da prova e explica os resultados. A decisão é sempre da equipa, e nada é aplicado sem uma escolha vossa.</p>
+          <p>Não. O protótipo atual organiza e guarda os dados da corrida; não recomenda estratégias. A comparação de alternativas de paragem está em evolução e, quando existir, a decisão continuará a ser da equipa.</p>
         </details>
         <details>
           <summary>Como é usada a inteligência artificial?</summary>
-          <p>A IA serve para explicar, em linguagem simples, as alternativas que o StintOps já calculou: que pressupostos usou, que dados faltam e porque é que uma opção parece melhor. A IA não altera os números nem promete resultados.</p>
+          <p>No protótipo atual, não é. Está prevista para explicar, em linguagem simples, alternativas de estratégia já calculadas, sem alterar os números. Essa parte ainda não está ativa.</p>
         </details>
         <details>
           <summary>Funciona no telemóvel?</summary>
-          <p>O protótipo é uma aplicação web pensada para portátil ou tablet na box. Abre em qualquer browser, mas uma versão adaptada a telemóvel faz parte do roteiro futuro.</p>
+          <p>É uma aplicação web pensada para portátil ou tablet na box. As páginas principais adaptam-se a ecrãs estreitos e as tabelas deslizam na horizontal; não há uma aplicação móvel própria.</p>
         </details>
 
         <h2>Dados e cronometragem</h2>
         <details>
           <summary>Que sistemas de cronometragem são suportados?</summary>
-          <p>O protótipo recebe os tempos através de um serviço que normaliza dados de cronometragem, com suporte documentado a plataformas como Apex Timing e Speedhive. Outras plataformas estão a ser avaliadas.</p>
+          <p>O protótipo foi construído para receber eventos de um serviço que normaliza dados de cronometragem de várias plataformas. Até agora só o testámos com uma fonte sintética local no mesmo formato; a ligação a uma sessão real ainda está por testar.</p>
         </details>
         <details>
           <summary>E se não houver dados ao vivo?</summary>
-          <p>A equipa pode registar a informação manualmente. O StintOps indica sempre a origem de cada valor e avisa quando os dados estão incompletos ou desatualizados.</p>
+          <p>A equipa pode registar a prova e as voltas à mão, indicando o motivo. O StintOps mostra sempre a origem de cada valor e assinala voltas sem tempo ou não recebidas.</p>
         </details>
         <details>
           <summary>Quem vê os dados da minha equipa?</summary>
           <p>Apenas os membros autorizados da tua equipa. Os dados de cronometragem só são usados com autorização de quem os disponibiliza e para a finalidade autorizada.</p>
         </details>
 
-        <h2>Programa piloto</h2>
+        <h2>Demonstração e colaboração</h2>
         <details>
-          <summary>O que é o programa piloto?</summary>
-          <p>É a forma de testarmos o StintOps em provas reais. A tua equipa usa o protótipo numa ou mais provas, com o nosso apoio, e partilha connosco o que funcionou e o que falta.</p>
+          <summary>Posso ver o protótipo?</summary>
+          <p>Sim. Fazemos demonstrações com dados sintéticos de ensaio: receção dos tempos, correção de voltas e histórico por piloto. Não precisas de partilhar dados da tua equipa.</p>
+        </details>
+        <details>
+          <summary>Já foi testado numa prova real?</summary>
+          <p>Ainda não. Até agora usámos apenas dados sintéticos. Procuramos equipas interessadas em ajudar-nos a testá-lo no futuro, mas não há ainda datas nem condições definidas.</p>
         </details>
         <details>
           <summary>Quanto custa?</summary>
-          <p>A participação no programa piloto não tem custos para as equipas. O modelo comercial do produto ainda está a ser definido.</p>
+          <p>A demonstração não tem custos. O modelo comercial do produto ainda não está definido.</p>
         </details>
         <details>
-          <summary>Como posso aderir?</summary>
-          <p>Preenche o <a href="contactos.html#piloto">formulário de adesão</a> com os dados da tua equipa e a prova em que gostavas de testar. Respondemos por email.</p>
+          <summary>Como peço uma demonstração?</summary>
+          <p>Preenche o <a href="contactos.html#demo">formulário de contacto</a>. O pedido fica guardado e é lido pela equipa do projeto.</p>
         </details>
       </div>
     </section>
@@ -86,11 +94,11 @@
     <section class="cta-band dark" aria-labelledby="cta-title">
       <div class="wrap">
         <div>
-          <h2 id="cta-title">Pronto para testar?</h2>
-          <p class="lead">Junta a tua equipa ao programa piloto do StintOps.</p>
+          <h2 id="cta-title">Queres ver o protótipo?</h2>
+          <p class="lead">Mostramos o fluxo completo com dados de ensaio.</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="contactos.html#piloto">Aderir ao programa piloto</a>
+          <a class="btn btn-primary" href="contactos.html#demo">Pedir demonstração</a>
           <a class="btn btn-ghost" href="contactos.html">Outra questão</a>
         </div>
       </div>
@@ -98,6 +106,6 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>
