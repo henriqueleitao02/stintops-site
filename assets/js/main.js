@@ -20,7 +20,6 @@ const NAV = [
   ["produto.html", "Produto"],
   ["produto.html#como-funciona", "Como funciona"],
   ["sobre.html", "Sobre nós"],
-  ["noticias.html", "Notícias"],
   ["faq.html", "FAQ"],
   ["contactos.html", "Contactos"],
 ];
@@ -60,7 +59,7 @@ function renderFooter() {
       <div class="foot-grid">
         <div>
           <a class="brand" href="index.html">${LOGO}</a>
-          <p>Registos e histórico de corrida para equipas de kart endurance. Um projeto de estudantes do Iscte.</p>
+          <p>Gestão de corrida para equipas de kart endurance: cronometragem ao vivo, correções, estratégia e histórico.</p>
           <a class="btn btn-primary btn-sm arrow" href="contactos.html#demo">Pedir demonstração</a>
         </div>
         <div>
@@ -68,7 +67,7 @@ function renderFooter() {
           <ul>
             <li><a href="produto.html">Funcionalidades</a></li>
             <li><a href="produto.html#como-funciona">Como funciona</a></li>
-            <li><a href="produto.html#roteiro">Roteiro</a></li>
+            <li><a href="produto.html#por-dentro">Por dentro</a></li>
             <li><a href="contactos.html#demo">Pedir demonstração</a></li>
           </ul>
         </div>
@@ -77,7 +76,6 @@ function renderFooter() {
           <ul>
             <li><a href="sobre.html">Sobre nós</a></li>
             <li><a href="sobre.html#equipa">Equipa</a></li>
-            <li><a href="noticias.html">Notícias</a></li>
           </ul>
         </div>
         <div>
@@ -90,7 +88,7 @@ function renderFooter() {
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© ${year} StintOps · Iscte</span>
+        <span>© ${year} StintOps</span>
         <span>A decisão de corrida é sempre da equipa.</span>
       </div>
     </div>
@@ -465,35 +463,6 @@ function countUp(el) {
   requestAnimationFrame(tick);
 }
 
-/* ---------------------------------------------------------------- capas das notícias */
-
-const COVERS = {
-  prototipo: `<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#0b0d10"/>
-    <g stroke="rgba(255,255,255,.07)"><path d="M0 45h320M0 90h320M0 135h320M80 0v180M160 0v180M240 0v180"/></g>
-    <rect x="58" y="34" width="204" height="118" rx="8" fill="#15191f" stroke="#2b313a"/>
-    <rect x="58" y="34" width="204" height="18" rx="8" fill="#1c2128"/><rect x="70" y="40" width="30" height="6" rx="3" fill="#b7df00"/>
-    <rect x="70" y="62" width="58" height="32" rx="5" fill="#1c2128"/><rect x="134" y="62" width="58" height="32" rx="5" fill="#1c2128"/><rect x="198" y="62" width="52" height="32" rx="5" fill="#1c2128"/>
-    <rect x="76" y="84" width="40" height="4" rx="2" fill="#c2541f"/><rect x="140" y="84" width="22" height="4" rx="2" fill="#b7df00"/>
-    <polyline points="72,138 90,128 104,132 120,122 136,126 152,116 170,120 186,110 204,114" fill="none" stroke="#b7df00" stroke-width="2"/>
-    <rect x="214" y="104" width="36" height="10" rx="3" fill="#b7df00"/><rect x="214" y="120" width="36" height="10" rx="3" fill="none" stroke="#3a414b"/>
-    <text x="22" y="168" font-family="Inter,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#fff" letter-spacing="-.5">PROTÓTIPO</text></svg>`,
-  aovivo: `<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#0b0d10"/>
-    <path d="M0 140 C40 130 60 60 100 80 S150 140 190 90 240 40 320 60" fill="none" stroke="rgba(183,223,0,.25)" stroke-width="14" stroke-linecap="round"/>
-    <path d="M0 140 C40 130 60 60 100 80 S150 140 190 90 240 40 320 60" fill="none" stroke="#b7df00" stroke-width="2.5"/>
-    <circle cx="190" cy="90" r="6" fill="#fff"/><circle cx="190" cy="90" r="14" fill="none" stroke="#fff" opacity=".3"/>
-    <g font-family="JetBrains Mono,monospace" font-size="11" fill="#9ba3ae"><text x="22" y="34">V176  54,62</text><text x="22" y="50">V177  54,48</text><text x="22" y="66" fill="#b7df00">V178  54,31</text></g>
-    <circle cx="28" cy="160" r="5" fill="#e5484d"/>
-    <text x="40" y="165" font-family="Inter,sans-serif" font-style="italic" font-weight="900" font-size="15" fill="#fff">AO VIVO</text></svg>`,
-  arranque: `<svg viewBox="0 0 320 180" aria-hidden="true"><defs><pattern id="chk" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect x="10" y="10" width="10" height="10" fill="#fff"/></pattern></defs>
-    <rect width="320" height="180" fill="#0b0d10"/><rect x="210" width="110" height="180" fill="url(#chk)" opacity=".12"/>
-    <text x="150" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-style="italic" font-weight="900" font-size="42" letter-spacing="-2" fill="#fff"><tspan fill="#b7df00">S</tspan>tintops</text>
-    <text x="150" y="130" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9ba3ae">12.10.2026 · ISCTE</text></svg>`,
-};
-
-function renderCovers() {
-  document.querySelectorAll("[data-cover]").forEach((el) => { el.innerHTML = COVERS[el.dataset.cover] || ""; });
-}
-
 /* ---------------------------------------------------------------- aparecer ao fazer scroll */
 
 const REVEAL = [
@@ -605,7 +574,6 @@ setupHeader();
 setupNav();
 decorateHeroes();
 renderScreens();
-renderCovers();
 setupTicker();
 setupLive();
 setupFeed();
